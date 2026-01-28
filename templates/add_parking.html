@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Parking Logic | ParkShare</title>
+    <!-- Using the same layout/css as register.html for consistency as per 'Use My HTML' constraint (adapting style) -->
+    <style>
+        :root {
+            --primary-color: #4667f1;
+            --secondary-color: #0e162b;
+            --bg-color: #f5f7ff;
+            --text-main: #0e162b;
+            --text-muted: #6d7280;
+            --white: #ffffff;
+            --border-color: #e5e7eb;
+            --success: #10b981;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", "Helvetica", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        /* --- Standard Navbar CSS --- */
+        :root {
+            --nav-height: 70px;
+            --nav-bg: #FFFFFF;
+            --nav-border: #E5E7EB;
+            --nav-text: #111827;
+            --nav-primary: #2563EB;
+            --nav-danger-bg: #FEF2F2;
+            --nav-danger-text: #DC2626;
+        }
+
+        .navbar {
+            height: var(--nav-height);
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--nav-border);
+            display: flex;
+            align-items: center;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        /* Adjust body padding for fixed navbar */
+        body {
+            padding-top: var(--nav-height);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--nav-text);
+        }
+
+        .nav-right-side {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-right: 1px solid var(--nav-border);
+            padding-right: 2rem;
+            height: 32px;
+            /* Fixed height for separator alignment */
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--nav-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: #F3F4F6;
+        }
+
+        .nav-item.active {
+            background-color: #F3F4F6;
+            color: var(--nav-text);
+            font-weight: 600;
+        }
+
+        .user-profile-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--nav-text);
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background-color: #DBEAFE;
+            color: var(--nav-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .logout-btn {
+            background-color: var(--nav-danger-bg);
+            color: var(--nav-danger-text);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background-color: #FEE2E2;
+        }
+
+        /* Layout Container */
+        .desktop-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* Card Styles */
+        .desktop-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        .desktop-button {
+            background: #eff3ff;
+            color: var(--primary-color);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .primary-button {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .desktop-input,
+        .desktop-select,
+        .desktop-textarea {
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: #fcfdfe;
+            font-size: 15px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .desktop-input:focus,
+        .desktop-select:focus,
+        .desktop-textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .alert {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="logo-link">
+                <span class="logo-text">ParkShare</span>
+            </a>
+            <div class="nav-right-side">
+                <div class="nav-links">
+                    <a href="{{ url_for('home') }}" class="nav-item">Home</a>
+                    <a href="{{ url_for('dashboard') }}" class="nav-item active">Dashboard</a>
+                </div>
+                <div class="user-profile-section">
+                    <a href="{{ url_for('profile') }}"
+                        style="text-decoration:none; display:flex; align-items:center; gap:12px;">
+                        <span class="user-name">{{ current_user.name }}</span>
+                        <div class="avatar">{{ current_user.name[0] | upper }}</div>
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Leaflet Map (OpenStreetMap) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            initMap();
+        });
+
+        function initMap() {
+            // Default: San Francisco
+            const defaultPos = [37.7749, -122.4194];
+            const map = L.map('map').setView(defaultPos, 13);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            // Draggable Marker
+            var marker = L.marker(defaultPos, {
+                draggable: true
+            }).addTo(map);
+
+            // Sync inputs initially
+            updateHiddenInputs(defaultPos[0], defaultPos[1]);
+
+            // HANDLE: Manual Text Search
+            const findBtn = document.getElementById('find-btn');
+            const locInput = document.getElementById('location-input');
+            const loadingSpan = document.getElementById('loading-span');
+
+            if (findBtn && locInput) {
+                findBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const query = locInput.value;
+                    if (!query) return;
+
+                    if (loadingSpan) loadingSpan.style.display = 'inline';
+
+                    fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data && data.length > 0) {
+                                const lat = parseFloat(data[0].lat);
+                                const lon = parseFloat(data[0].lon);
+                                placeMarker(lat, lon);
+                                map.setView([lat, lon], 16);
+                            } else {
+                                alert("Location not found. Please try a different query.");
+                            }
+                        })
+                        .catch(err => {
+                            console.error(err);
+                            alert("Error searching for location.");
+                        })
+                        .finally(() => {
+                            if (loadingSpan) loadingSpan.style.display = 'none';
+                        });
+                });
+            }
+
+            // HANDLE: Map Click
+
+            // HANDLE: Map Click
+            map.on('click', function (e) {
+                const lat = e.latlng.lat;
+                const lng = e.latlng.lng;
+
+                placeMarker(lat, lng);
+                reverseGeocode(lat, lng);
+            });
+
+            // HANDLE: Marker Drag
+            marker.on('dragend', function (e) {
+                const lat = marker.getLatLng().lat;
+                const lng = marker.getLatLng().lng;
+
+                updateHiddenInputs(lat, lng);
+                reverseGeocode(lat, lng);
+            });
+
+            function placeMarker(lat, lng) {
+                marker.setLatLng([lat, lng]);
+                updateHiddenInputs(lat, lng);
+            }
+
+            // STREET VIEW BUTTON
+            L.Control.StreetView = L.Control.extend({
+                onAdd: function (map) {
+                    var btn = L.DomUtil.create('button', 'desktop-button');
+                    btn.innerHTML = 'Street View';
+                    btn.style.width = 'auto';
+                    btn.style.padding = '8px 12px';
+                    btn.style.fontSize = '12px';
+                    btn.style.backgroundColor = 'white';
+                    btn.style.color = '#333';
+                    btn.style.border = '2px solid rgba(0,0,0,0.2)';
+                    btn.style.cursor = 'pointer';
+                    btn.title = "Open Google Street View in new tab";
+
+                    btn.onclick = function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        // Use marker position if set, else map center
+                        let lat, lng;
+                        if (marker && marker.getLatLng()) {
+                            const pos = marker.getLatLng();
+                            lat = pos.lat;
+                            lng = pos.lng;
+                        } else {
+                            const center = map.getCenter();
+                            lat = center.lat;
+                            lng = center.lng;
+                        }
+
+                        const url = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`;
+                        window.open(url, '_blank');
+                    };
+                    return btn;
+                },
+                onRemove: function (map) { }
+            });
+
+            // Add to map
+            new L.Control.StreetView({ position: 'bottomright' }).addTo(map);
+
+            function updateHiddenInputs(lat, lng, address) {
+                document.getElementById("lat").value = lat;
+                document.getElementById("lng").value = lng;
+                if (address) {
+                    document.getElementById("map_address").value = address;
+                    // Also update visible input
+                    const locInput = document.querySelector('input[name="location"]');
+                    if (locInput) locInput.value = address;
+                }
+            }
+
+            async function reverseGeocode(lat, lng) {
+                try {
+                    const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`);
+                    const data = await response.json();
+                    if (data && data.display_name) {
+                        updateHiddenInputs(lat, lng, data.display_name);
+                    }
+                } catch (error) {
+                    console.error("Geocoding failed:", error);
+                }
+            }
+        }
+    </script>
+
+    <div class="desktop-container">
+        <div class="page-header">
+            <h1 class="page-title">Add New Parking Spot</h1>
+            <p class="page-subtitle">List your space and start earning today.</p>
+        </div>
+
+        <div class="desktop-card">
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('add_parking') }}" method="POST">
+                <!-- Hidden fields for Geodata -->
+                <input type="hidden" name="lat" id="lat">
+                <input type="hidden" name="lng" id="lng">
+                <input type="hidden" name="map_address" id="map_address">
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label class="form-label">Pin Location on Map</label>
+                        <div id="map" style="width:100%; height:300px; border-radius:12px; border:1px solid #e5e7eb;">
+                        </div>
+                        <small style="color:#6d7280; margin-top:5px;">Click on the map to automatically set location
+                            coordinates.</small>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label">Listing Title</label>
+                        <input type="text" name="title" class="desktop-input"
+                            placeholder="e.g. Spacious Driveway near Downtown" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label">Location / Address</label>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <input type="text" name="location" id="location-input" class="desktop-input" style="flex:1;"
+                                placeholder="Type address and click Find..." required>
+                            <button type="button" id="find-btn" class="desktop-button"
+                                style="width:auto; padding:0 24px; background-color:#2563EB; color:white;">Find</button>
+                            <span id="loading-span"
+                                style="display:none; color:#666; font-size:0.9rem;">Searching...</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Rate per Hour ($)</label>
+                        <input type="number" name="rate" step="0.5" class="desktop-input" placeholder="5.00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Total Slots</label>
+                        <input type="number" name="total_slots" class="desktop-input" placeholder="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Spot Type</label>
+                        <select name="spot_type" class="desktop-select">
+                            <option value="Driveway">Driveway</option>
+                            <option value="Garage">Garage</option>
+                            <option value="Lot">Private Lot</option>
+                            <option value="Street">Private Street Spot</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Features</label>
+                        <input type="text" name="features" class="desktop-input"
+                            placeholder="e.g. EV Charging, CCTV (Optional)">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" rows="4" class="desktop-textarea"
+                            placeholder="Describe your parking spot details..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="desktop-button primary-button"
+                    style="margin-top: 30px; padding: 16px;">Publish Listing</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

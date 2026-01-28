@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkShare - Create Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Reset & Base --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Inter", Helvetica, Arial, sans-serif;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            background-color: #333;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            /* ALIGNMENT: Positions the form to the left side */
+            justify-content: flex-start;
+            padding-left: 10%;
+            /* Adjusts how far left the form sits */
+
+            /* Background Image */
+            background-image: url('https://c.animaapp.com/mko6qdjbdQ4oYR/img/image-18.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* --- The Form Card --- */
+        .form-card {
+            width: 100%;
+            max-width: 380px;
+            /* Glassmorphism: Blur + Semi-transparent background */
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            padding: 40px 30px;
+            border-radius: 20px;
+            /* Large rounded corners for the card */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Heading */
+        .form-card h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #000;
+            /* Black text */
+            margin-bottom: 5px;
+        }
+
+        /* --- Input Fields --- */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            /* Spacing between inputs */
+        }
+
+        .name-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px;
+            border: none;
+            background-color: #ffffff;
+            border-radius: 8px;
+            /* Rounded corners for inputs */
+            font-size: 16px;
+            font-family: "Inter", sans-serif;
+            color: #333;
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+
+        input::placeholder {
+            color: #999;
+            font-weight: 500;
+        }
+
+        input:focus {
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Checkbox Section --- */
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 5px;
+            color: #111;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .checkbox-row label {
+            font-size: 15px;
+            font-weight: 400;
+            cursor: pointer;
+            color: #222;
+        }
+
+        /* --- Submit Button --- */
+        .btn-submit {
+            width: 100%;
+            height: 56px;
+            background-color: #000;
+            /* Solid Black */
+            color: #fff;
+            border: none;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 8px;
+            /* Matches input corners */
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-submit:hover {
+            background-color: #222;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Footer Links --- */
+        .form-footer {
+            text-align: left;
+            font-size: 15px;
+            color: #444;
+            margin-top: 5px;
+        }
+
+        .form-footer a {
+            color: #000;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .alert {
+            background: #fef2f2;
+            color: #b91c1c;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* --- Responsive Tweaks --- */
+        @media (max-width: 800px) {
+            .container {
+                justify-content: center;
+                /* Center on tablets/mobile */
+                padding-left: 0;
+            }
+
+            .form-card {
+                width: 90%;
+                padding: 25px;
+            }
+
+            .name-row {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="form-card">
+            <h1>Create Account</h1>
+
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('register') }}" method="POST">
+                <div class="input-group">
+                    <!-- First & Last Name -->
+                    <div class="name-row">
+                        <input type="text" name="first_name" placeholder="First Name" required>
+                        <input type="text" name="last_name" placeholder="Last Name" required>
+                    </div>
+
+                    <!-- Other Inputs -->
+                    <input type="tel" name="phone" placeholder="+1 (555) 000-0000">
+                    <input type="text" name="email" placeholder="Email Or Username" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+                    <select name="role"
+                        style="width: 100%; height: 52px; padding: 0 16px; border: none; background: #fff; border-radius: 8px; font-size: 16px; color: #333; outline: none;">
+                        <option value="driver">I want to Drive (Find Parking)</option>
+                        <option value="host">I want to Host (Rent Spot)</option>
+                    </select>
+                </div>
+
+                <!-- Terms -->
+                <div class="checkbox-row">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I agree to the Terms & Privacy Policy</label>
+                </div>
+
+                <!-- Button -->
+                <button type="submit" class="btn-submit">Create Account</button>
+
+                <!-- Footer -->
+                <div class="form-footer">
+                    Already have an account? <a href="{{ url_for('login') }}">Log In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

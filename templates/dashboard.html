@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkShare - Dashboard</title>
+    <!-- Importing Inter font as specified in CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS from Image 1 & 2 converted to text */
+        :root {
+            --primary-text: #1c283c;
+            --secondary-text: #45556c;
+            --bg-color: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #e5e7eb;
+            --accent-blue: #70a4ff;
+            --accent-green: #27c655;
+            --badge-blue-bg: #eef2ff;
+            --badge-blue-text: #4338ca;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Helvetica', sans-serif;
+            background-color: var(--white);
+            color: var(--primary-text);
+        }
+
+        .desktop {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Standard Navbar CSS --- */
+        :root {
+            --nav-height: 70px;
+            --nav-bg: #FFFFFF;
+            --nav-border: #E5E7EB;
+            --nav-text: #111827;
+            --nav-primary: #2563EB;
+            --nav-danger-bg: #FEF2F2;
+            --nav-danger-text: #DC2626;
+        }
+
+        .navbar {
+            height: var(--nav-height);
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--nav-border);
+            display: flex;
+            align-items: center;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        /* Adjust body padding for fixed navbar */
+        body {
+            padding-top: var(--nav-height);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--nav-text);
+        }
+
+        .nav-right-side {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-right: 1px solid var(--nav-border);
+            padding-right: 2rem;
+            height: 32px;
+            /* Fixed height for separator alignment */
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--nav-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: #F3F4F6;
+        }
+
+        .nav-item.active {
+            background-color: #F3F4F6;
+            color: var(--nav-text);
+            font-weight: 600;
+        }
+
+        .user-profile-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--nav-text);
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background-color: #DBEAFE;
+            color: var(--nav-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .logout-btn {
+            background-color: var(--nav-danger-bg);
+            color: var(--nav-danger-text);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background-color: #FEE2E2;
+        }
+
+        /* Main Content Styles */
+        main {
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .dashboard-header {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-header h1 {
+            font-size: 32px;
+            margin: 0 0 8px 0;
+        }
+
+        .dashboard-header p {
+            color: var(--secondary-text);
+            margin: 0;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-info .label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--secondary-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-info .value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background-color: var(--accent-blue);
+            margin-right: 12px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        /* Booking Cards */
+        .booking-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .booking-left {
+            display: flex;
+            gap: 20px;
+        }
+
+        .parking-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .booking-details h3 {
+            margin: 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .badge-live {
+            background: #27c655;
+            color: white;
+        }
+
+        .badge-upcoming {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .booking-info {
+            color: var(--secondary-text);
+            font-size: 14px;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: white;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #70a4ff;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 6px rgba(112, 164, 255, 0.2);
+        }
+
+        .btn-disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* History Table */
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 24px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .history-table th {
+            text-align: left;
+            background: #f8fafc;
+            padding: 16px 24px;
+            color: var(--secondary-text);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .history-table td {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border-color);
+            font-size: 15px;
+        }
+
+        .history-table tr td:first-child {
+            font-weight: 600;
+        }
+
+        .status-pill {
+            background: #ecfdf5;
+            color: #059669;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .alert {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            border-top: 1px solid var(--border-color);
+            padding: 60px 100px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            margin-top: 60px;
+        }
+
+        .footer-brand p {
+            max-width: 250px;
+            color: var(--secondary-text);
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: var(--primary-text);
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            color: var(--secondary-text);
+            margin: 5px 0;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="desktop">
+        <!-- NAV BAR -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="{{ url_for('home') }}" class="logo-link">
+                    <span class="logo-text">ParkShare</span>
+                </a>
+                <div class="nav-right-side">
+                    <div class="nav-links">
+                        <a href="{{ url_for('home') }}" class="nav-item">Home</a>
+                        <a href="{{ url_for('dashboard') }}" class="nav-item active">Dashboard</a>
+                    </div>
+                    <div class="user-profile-section">
+                        <a href="{{ url_for('profile') }}"
+                            style="text-decoration:none; display:flex; align-items:center; gap:12px;">
+                            <span class="user-name">{{ current_user.name }}</span>
+                            <div class="avatar">{{ current_user.name[0] | upper }}</div>
+                        </a>
+                        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <section class="dashboard-header">
+                <div>
+                    <h1>My Dashboard</h1>
+                    <p>Welcome back, {{ current_user.name }}. Here's your activity overview.</p>
+                </div>
+            </section>
+
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <section class="stats-grid">
+                {% if current_user.role == 'host' %}
+                <div class="stat-card">
+                    <div class="icon-circle" style="background-color: #eff6ff; color: #3b82f6;">🅿️</div>
+                    <div class="stat-info">
+                        <div class="label">Total Spots</div>
+                        <div class="value">{{ stats.total_listings }}</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-circle" style="background-color: #ecfdf5; color: #10b981;">✔️</div>
+                    <div class="stat-info">
+                        <div class="label">Completed Bookings</div>
+                        <div class="value">{{ stats.completed_bookings }}</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-circle" style="background-color: #fef2f2; color: #ef4444;">💰</div>
+                    <div class="stat-info">
+                        <div class="label">Total Earnings</div>
+                        <div class="value">₹{{ stats.total_earnings }}</div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="stat-card">
+                    <div class="icon-circle" style="background-color: #eff6ff; color: #3b82f6;">🕒</div>
+                    <div class="stat-info">
+                        <div class="label">Active Bookings</div>
+                        <div class="value">{{ stats.active_bookings }}</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-circle" style="background-color: #ecfdf5; color: #10b981;">✔️</div>
+                    <div class="stat-info">
+                        <div class="label">Completed</div>
+                        <div class="value">{{ stats.completed_bookings }}</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-circle" style="background-color: #fef2f2; color: #ef4444;">🗂️</div>
+                    <div class="stat-info">
+                        <div class="label">Total Spent</div>
+                        <div class="value">₹{{ stats.total_spent }}</div>
+                    </div>
+                </div>
+                {% endif %}
+            </section>
+
+            {% if current_user.role == 'host' %}
+            <h2 class="section-title">My Parking Spots</h2>
+            {% for spot in spots %}
+            <div class="booking-card">
+                <div class="booking-left">
+                    <!-- Dynamic Image for Host's Spots -->
+                    <img src="{{ spot.image_url or 'https://images.unsplash.com/photo-1590674899505-1c5c41951f89?q=80&w=200' }}"
+                        alt="Spot Image" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+
+                    <div class="booking-details"
+                        style="display: flex; flex-direction: column; justify-content: center;">
+                        <h3>{{ spot.title }} <span class="badge badge-live">{{ spot.available_slots }} Slots Free</span>
+                        </h3>
+                        <div class="booking-info">
+                            <span>📍 {{ spot.location }}</span>
+                            <span>💵 Rate: ₹{{ spot.rate }}/hr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <h2 class="section-title">Active & Upcoming</h2>
+
+            {% for booking in active_bookings %}
+            <div class="booking-card" style="flex-direction: column; align-items: stretch;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <div class="booking-left">
+                        <!-- Dynamic Image for Active Bookings -->
+                        <img src="{{ booking.spot.image_url or 'https://images.unsplash.com/photo-1590674899505-1c5c41951f89?q=80&w=200' }}"
+                            alt="Spot Image" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+
+                        <div class="booking-details"
+                            style="display: flex; flex-direction: column; justify-content: center;">
+                            <h3>{{ booking.spot.title }} <span class="badge badge-upcoming">UPCOMING</span></h3>
+                            <div class="booking-info">
+                                <span>📅 {{ booking.start_time.strftime('%b %d, %Y • %H:%M') }} - {{
+                                    booking.end_time.strftime('%H:%M') }}</span>
+                                <span>📍 {{ booking.spot.location }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <a href="https://www.google.com/maps/dir/?api=1&destination={{ booking.spot.latitude }},{{ booking.spot.longitude }}"
+                            target="_blank" class="btn" style="text-align: center;">Get Directions</a>
+                    </div>
+                </div>
+
+            </div>
+            {% else %}
+            <p>No active bookings.</p>
+            {% endfor %}
+
+
+
+            <h2 class="section-title" style="margin-top: 48px;">History</h2>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Duration</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in past_bookings %}
+                    <tr>
+                        <td>{{ booking.spot.title }}</td>
+                        <td>{{ booking.start_time.strftime('%b %d, %Y') }}</td>
+                        <td>{{ (booking.end_time - booking.start_time).seconds // 3600 }} hrs</td>
+                        <td>₹{{ booking.total_amount }}</td>
+                        <td><span class="status-pill">{{ booking.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+        </main>
+
+        <footer>
+            <div class="footer-brand">
+                <div class="logo">ParkShare</div>
+                <p>Smart parking solutions for modern cities. Find, reserve, and park with ease.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Office Location</h4>
+                <p>Main Road, Near RTC Complex<br>Peddapuram, AP 533437</p>
+            </div>
+            <div class="footer-col">
+                <h4>Email Us</h4>
+                <p>support@parkshare.in<br>info@parkshare.in</p>
+            </div>
+            <div class="footer-col">
+                <h4>Call Us</h4>
+                <p>+91 98765 43210<br>Mon-Fri, 9am-6pm</p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+
+</html>

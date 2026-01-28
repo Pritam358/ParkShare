@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkShare - Checkout</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-green: #60E865;
+            --primary-green-hover: #4cd651;
+            --bg-color: #EBEBEB;
+            /* Matches the light grey background */
+            --card-bg: #FFFFFF;
+            --text-main: #111111;
+            --text-secondary: #666666;
+            --input-bg: #FFFFFF;
+            --border-color: #E6E6E6;
+            --font-family: 'Inter', Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Standard Navbar CSS --- */
+        :root {
+            --nav-height: 70px;
+            --nav-bg: #FFFFFF;
+            --nav-border: #E5E7EB;
+            --nav-text: #111827;
+            --nav-primary: #2563EB;
+            --nav-danger-bg: #FEF2F2;
+            --nav-danger-text: #DC2626;
+        }
+
+        .navbar {
+            height: var(--nav-height);
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--nav-border);
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--nav-text);
+        }
+
+        .nav-right-side {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-right: 1px solid var(--nav-border);
+            padding-right: 2rem;
+            height: 32px;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--nav-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: #F3F4F6;
+        }
+
+        .nav-item.active {
+            background-color: #F3F4F6;
+            color: var(--nav-text);
+            font-weight: 600;
+        }
+
+        .user-profile-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--nav-text);
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background-color: #DBEAFE;
+            color: var(--nav-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .logout-btn {
+            background-color: var(--nav-danger-bg);
+            color: var(--nav-danger-text);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background-color: #FEE2E2;
+        }
+
+        /* --- MAIN CHECKOUT CONTENT --- */
+        .main-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Top Bar: Back Link and Title */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* The Main White Card */
+        .checkout-card {
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Top Item Section */
+        .item-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .item-icon {
+            width: 60px;
+            height: 60px;
+            border: 1px solid #Eaeaea;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .item-details h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #111;
+        }
+
+        .item-details p {
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Split Layout: Payment vs Summary */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* Equal width columns */
+            gap: 60px;
+        }
+
+        /* Left: Payment Form */
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #000;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 14px 14px 40px;
+            /* Left padding for icon */
+            border: 1px solid #Eaeaea;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            background-color: #fff;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-green);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .row-inputs {
+            display: flex;
+            gap: 20px;
+        }
+
+        .row-inputs>div {
+            flex: 1;
+        }
+
+        .form-input.no-icon {
+            padding-left: 14px;
+        }
+
+        /* Right: Order Summary */
+        .summary-box {
+            background-color: #F8F9FA;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .summary-row.total {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #Eaeaea;
+            font-weight: 700;
+            font-size: 18px;
+            color: #000;
+            margin-bottom: 24px;
+        }
+
+        .btn-confirm {
+            width: 100%;
+            background-color: var(--primary-green);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0px 4px 12px rgba(96, 232, 101, 0.4);
+            transition: background-color 0.2s;
+        }
+
+        .btn-confirm:hover {
+            background-color: var(--primary-green-hover);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #fff;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-logo {
+            font-weight: 800;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .footer-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            max-width: 260px;
+        }
+
+        .footer-col h5 {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Payment Tabs */
+        .payment-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .payment-tab {
+            padding: 10px 16px;
+            border: 1px solid #Eaeaea;
+            border-radius: 8px;
+            background: #f9fafb;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .payment-tab.active {
+            background: #eff6ff;
+            border-color: var(--nav-primary-blue);
+            color: var(--nav-primary-blue);
+        }
+
+        .payment-tab:hover {
+            border-color: #ccc;
+        }
+
+        /* Payment Content Dynamic Areas */
+        .payment-content {
+            display: none;
+        }
+
+        .payment-content.active {
+            display: block;
+        }
+
+        .upi-apps {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .upi-app {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .upi-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #555;
+        }
+    </style>
+    <script>
+        function selectPaymentMethod(methodId) {
+            // Update Tab UI
+            document.querySelectorAll('.payment-tab').forEach(tab => tab.classList.remove('active'));
+            document.getElementById('tab-' + methodId).classList.add('active');
+
+            // Show Relevant Content
+            document.querySelectorAll('.payment-content').forEach(content => content.classList.remove('active'));
+            document.getElementById('content-' + methodId).classList.add('active');
+
+            // Update Button Text
+            const btn = document.querySelector('.btn-confirm');
+            if (methodId === 'cash') {
+                btn.innerText = "Confirm Reservation";
+            } else {
+                btn.innerText = "Confirm & Pay";
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- NAV BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="logo-link">
+                <span class="logo-text">ParkShare</span>
+            </a>
+            <div class="nav-right-side">
+                <div class="nav-links">
+                    <a href="{{ url_for('home') }}" class="nav-item">Home</a>
+                    <a href="{{ url_for('dashboard') }}" class="nav-item">Dashboard</a>
+                </div>
+                <div class="user-profile-section">
+                    <a href="{{ url_for('profile') }}"
+                        style="text-decoration:none; display:flex; align-items:center; gap:12px;">
+                        <span class="user-name">{{ current_user.name }}</span>
+                        <div class="avatar">{{ current_user.name[0] | upper }}</div>
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CHECKOUT CONTENT -->
+    <div class="main-container">
+        <!-- Top Bar -->
+        <div class="page-header">
+            <a href="#" class="back-link">
+                <!-- Arrow Icon -->
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+                Edit Reservation
+            </a>
+            <h1 class="page-title">Checkout</h1>
+        </div>
+
+        <!-- Checkout Card -->
+        <div class="checkout-card">
+
+            <!-- Item Details -->
+            <div class="item-header">
+                <div class="item-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" />
+                        <path d="M9 8h4a2 2 0 0 1 0 4H9v4" />
+                    </svg>
+                </div>
+                <div class="item-details">
+                    <h2>{{ spot.title }}</h2>
+                    <p>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        {{ date }} • {{ start_time }} - {{ end_time }}
+                    </p>
+                </div>
+            </div>
+
+            <form action="{{ url_for('process_payment') }}" method="POST">
+                <!-- Hidden inputs to carry over data -->
+                <input type="hidden" name="spot_id" value="{{ spot.id }}">
+                <input type="hidden" name="date" value="{{ date }}">
+                <input type="hidden" name="start_time" value="{{ start_time }}">
+                <input type="hidden" name="end_time" value="{{ end_time }}">
+                <input type="hidden" name="total_amount" value="{{ total_amount }}">
+
+                <!-- Grid: Payment & Summary -->
+                <div class="checkout-grid">
+
+                    <!-- Left: Payment Form -->
+                    <div class="payment-section">
+                        <h3 class="section-title">Payment Method</h3>
+
+                        <!-- Payment Tabs -->
+                        <div class="payment-tabs">
+                            <div id="tab-card" class="payment-tab active" onclick="selectPaymentMethod('card')">
+                                Credit/Debit</div>
+                            <div id="tab-upi" class="payment-tab" onclick="selectPaymentMethod('upi')">UPI</div>
+                            <div id="tab-wallet" class="payment-tab" onclick="selectPaymentMethod('wallet')">Wallets
+                            </div>
+                            <div id="tab-netbanking" class="payment-tab" onclick="selectPaymentMethod('netbanking')">Net
+                                Banking</div>
+                            <div id="tab-cash" class="payment-tab" onclick="selectPaymentMethod('cash')">Pay on Arrival
+                            </div>
+                        </div>
+
+                        <!-- 1. Card Payment -->
+                        <div id="content-card" class="payment-content active">
+                            <label class="form-label">Card Number</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                                        <line x1="1" y1="10" x2="23" y2="10" />
+                                    </svg>
+                                </span>
+                                <input type="text" class="form-input" placeholder="0000 0000 0000 0000">
+                            </div>
+                            <div class="row-inputs">
+                                <div>
+                                    <label class="form-label">Expiry</label>
+                                    <input type="text" class="form-input no-icon" placeholder="MM/YY">
+                                </div>
+                                <div>
+                                    <label class="form-label">CVC</label>
+                                    <input type="text" class="form-input no-icon" placeholder="123">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. UPI Payment -->
+                        <div id="content-upi" class="payment-content">
+                            <label class="form-label">Enter UPI ID</label>
+                            <input type="text" class="form-input no-icon" placeholder="e.g. user@okhdfcbank">
+                            <div style="margin-top:20px;">
+                                <label class="form-label">Or Pay via App</label>
+                                <div class="upi-apps">
+                                    <div class="upi-app">
+                                        <div class="upi-circle" style="background:#4b2c86; color:white;">Ph</div>PhonePe
+                                    </div>
+                                    <div class="upi-app">
+                                        <div class="upi-circle" style="background:#1a73e8; color:white;">GP</div>GPay
+                                    </div>
+                                    <div class="upi-app">
+                                        <div class="upi-circle" style="background:#00baf2; color:white;">Pt</div>Paytm
+                                    </div>
+                                    <div class="upi-app">
+                                        <div class="upi-circle" style="background:#f7941d; color:white;">Am</div>Amazon
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Wallets -->
+                        <div id="content-wallet" class="payment-content">
+                            <label class="form-label">Select Wallet</label>
+                            <select class="form-input no-icon" style="appearance: auto;">
+                                <option>Paytm Wallet</option>
+                                <option>PhonePe Wallet</option>
+                                <option>Amazon Pay</option>
+                                <option>FreeCharge</option>
+                            </select>
+                        </div>
+
+                        <!-- 4. Net Banking -->
+                        <div id="content-netbanking" class="payment-content">
+                            <label class="form-label">Select Bank</label>
+                            <select class="form-input no-icon" style="appearance: auto;">
+                                <option>HDFC Bank</option>
+                                <option>SBI</option>
+                                <option>ICICI Bank</option>
+                                <option>Axis Bank</option>
+                                <option>Kotak Mahindra</option>
+                            </select>
+                        </div>
+
+                        <!-- 5. Pay on Arrival -->
+                        <div id="content-cash" class="payment-content">
+                            <div
+                                style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 8px; color: #166534; font-size: 14px;">
+                                <strong>Pay at Location</strong><br>
+                                You can pay via Cash or QR Code directly at the parking spot gate.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right: Order Summary -->
+                    <div class="summary-section">
+                        <div class="summary-box">
+                            <h3 class="section-title">Order Summary</h3>
+
+                            <div class="summary-row">
+                                <span>Parking Fee ({{ duration }}h)</span>
+                                <span>₹{{ "%.2f"|format(total_amount) }}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Service Fee</span>
+                                <span>₹10.00</span>
+                            </div>
+
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span>₹{{ "%.2f"|format(total_amount + 10) }}</span>
+                            </div>
+
+                            <button type="submit" class="btn-confirm">Confirm & Pay</button>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="24" height="24" rx="4" fill="#333" />
+                        <path d="M9 7H13C15.2 7 17 8.8 17 11C17 13.2 15.2 15 13 15H11V17H9V7Z" fill="white" />
+                    </svg>
+                    ParkShare
+                </div>
+                <p class="footer-desc">Smart parking solutions for modern cities. Find, reserve, and park with ease.</p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Office Location</h5>
+                <p>123 Innovation Dr, Tech City</p>
+                <p>San Francisco, CA 94105</p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Email Us</h5>
+                <p>support@parkshare.com</p>
+                <p>info@parkshare.com</p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Call Us</h5>
+                <p>+1 (555) 123-4567</p>
+                <p>Mon-Fri, 9am-6pm</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

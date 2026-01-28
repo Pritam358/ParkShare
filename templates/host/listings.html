@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkShare - My Listings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-bg: #0B1121;
+            --sidebar-text: #94A3B8;
+            --sidebar-active-bg: #1E293B;
+            --accent-blue: #3B82F6;
+            --bg-gray: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --success-green: #10B981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--bg-gray);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo-section {
+            padding: 0 12px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-blue);
+            border-radius: 8px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .sidebar-label {
+            padding: 0 12px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #4B5563;
+            margin-bottom: 8px;
+            margin-top: 24px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .nav-item {
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--sidebar-text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 4px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item.active {
+            background-color: var(--sidebar-active-bg);
+            color: white;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            border-top: 1px solid #1F2937;
+            padding-top: 20px;
+            padding-bottom: 10px;
+        }
+
+        .sign-up-link {
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notif-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 8px;
+            background: #EF4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background: #E2E8F0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #64748B;
+        }
+
+        /* LISTINGS CONTENT */
+        .listings-container {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            height: 200px;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-price {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .badge-status {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 0.05em;
+        }
+
+        .status-active {
+            background-color: var(--success-green);
+        }
+
+        .status-paused {
+            background-color: var(--text-muted);
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .card-address {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+
+        .stats-row {
+            display: flex;
+            background-color: var(--bg-gray);
+            border-radius: 12px;
+            padding: 16px;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: #94A3B8;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .toggle-switch {
+            width: 44px;
+            height: 24px;
+            background-color: #CBD5E1;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .toggle-switch.on {
+            background-color: var(--success-green);
+        }
+
+        .toggle-handle {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: 0.2s;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.on .toggle-handle {
+            left: 22px;
+        }
+
+        .edit-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .badge-live {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .cctv-timestamp {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        .smart-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .control-btn {
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 8px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-muted);
+        }
+
+        .control-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2;
+        }
+
+        .control-btn span {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .control-btn:hover {
+            background: #E2E8F0;
+            color: var(--text-dark);
+        }
+
+        .control-btn.active {
+            background: #EFF6FF;
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .control-btn.active.danger {
+            background: #FEF2F2;
+            border-color: #EF4444;
+            color: #EF4444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='images/host_logo.png') }}" alt="Host Panel Logo"
+                style="height: 40px; object-fit: contain;">
+        </div>
+
+        <div class="sidebar-label">MAIN</div>
+        <a href="{{ url_for('host_panel') }}" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            Overview
+        </a>
+        <a href="{{ url_for('host_listings') }}" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            My Listings
+        </a>
+        <a href="{{ url_for('host_reservations') }}" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Reservations
+        </a>
+        <a href="{{ url_for('host_todo') }}" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            My List
+        </a>
+
+        <div class="sidebar-label">FINANCE</div>
+        <a href="{{ url_for('host_earnings') }}" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="M7 15h0M2 9.5h20"></path>
+            </svg>
+            Earnings
+        </a>
+
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}" class="sign-up-link" style="color: #EF4444;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Log Out
+            </a>
+        </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="main-content">
+        <header class="header">
+            <h1>My Listings</h1>
+            <div class="user-profile">
+                <div class="notification-bell">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <div class="notif-dot"></div>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">{{ user.name }}</div>
+                    <div class="user-role">Host</div>
+                </div>
+                <div class="avatar">{{ user.name[0] | upper if user.name else 'U' }}</div>
+            </div>
+        </header>
+
+        <section class="listings-container">
+            {% for spot in spots %}
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="{{ spot.image_url or 'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80' }}"
+                        alt="Parking Lot" class="card-image">
+                    <div class="badge-price">₹{{ "{:,.2f}".format(spot.rate) }}/hr</div>
+                    <div class="badge-status status-active">ACTIVE</div>
+                    <div class="badge-live">
+                        <span class="pulse-dot"></span> LIVE FEED
+                    </div>
+                    <div class="cctv-timestamp">00/00/0000 00:00:00</div>
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title">{{ spot.title }}</h2>
+                    <p class="card-address">
+                        <svg class="icon" style="width:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        {{ spot.location }}
+                    </p>
+
+
+                    <div class="smart-controls">
+                        <button class="control-btn" onclick="toggleControl(this)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <span>UNLOCK GATE</span>
+                        </button>
+                        <button class="control-btn active" onclick="toggleControl(this)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M9 21h6"></path>
+                                <path d="M12 3v14"></path>
+                                <path d="M12 17c-4.4 0-8-3.6-8-8 0-4.4 3.6-8 8-8s8 3.6 8 8c0 4.4-3.6 8-8 8z"></path>
+                            </svg>
+                            <span>LIGHTS ON</span>
+                        </button>
+                        <button class="control-btn active danger" onclick="toggleControl(this)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M23 7l-7 5 7 5V7z"></path>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                            </svg>
+                            <span>RECORDING</span>
+                        </button>
+                    </div>
+                    <div class="card-footer">
+                        <div class="status-toggle">
+                            <div class="toggle-switch on">
+                                <div class="toggle-handle"></div>
+                            </div>
+                            Available
+                        </div>
+                        <a href="#" class="edit-link">Edit Details</a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p>No listings found. Add your first parking spot!</p>
+            {% endfor %}
+        </section>
+    </div>
+    <script>
+        function updateCCTVTime() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const timeStr = now.toLocaleTimeString('en-GB', { hour12: false });
+
+            document.querySelectorAll('.cctv-timestamp').forEach(el => {
+                el.textContent = `${dateStr} ${timeStr}`;
+            });
+        }
+        setInterval(updateCCTVTime, 1000);
+        updateCCTVTime();
+
+        function toggleControl(btn) {
+            btn.classList.toggle('active');
+            const span = btn.querySelector('span');
+            // Simple logic to toggle text based on state for demo purposes
+            if (span.textContent === 'UNLOCK GATE') span.textContent = 'LOCK GATE';
+            else if (span.textContent === 'LOCK GATE') span.textContent = 'UNLOCK GATE';
+
+            if (span.textContent === 'LIGHTS ON') span.textContent = 'LIGHTS OFF';
+            else if (span.textContent === 'LIGHTS OFF') span.textContent = 'LIGHTS ON';
+
+            if (span.textContent === 'RECORDING' && !btn.classList.contains('active')) span.textContent = 'REC PAUSED';
+            else if (span.textContent === 'REC PAUSED' && btn.classList.contains('active')) span.textContent = 'RECORDING';
+        }
+    </script>
+</body>
+
+</html>

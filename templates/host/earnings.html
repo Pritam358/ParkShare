@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkShare - Earnings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-bg: #0B1121;
+            --sidebar-text: #94A3B8;
+            --sidebar-active-bg: #1E293B;
+            --accent-blue: #3B82F6;
+            --bg-gray: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --success-green: #10B981;
+            --danger-red: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--bg-gray);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo-section {
+            padding: 0 12px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-blue);
+            border-radius: 8px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .sidebar-label {
+            padding: 0 12px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #4B5563;
+            margin-bottom: 8px;
+            margin-top: 24px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .nav-item {
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--sidebar-text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 4px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item.active {
+            background-color: var(--sidebar-active-bg);
+            color: white;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            border-top: 1px solid #1F2937;
+            padding-top: 20px;
+            padding-bottom: 10px;
+        }
+
+        .sign-up-link {
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notif-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 8px;
+            background: #EF4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background: #E2E8F0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #64748B;
+        }
+
+        /* EARNINGS CONTENT */
+        .container {
+            padding: 32px;
+            max-width: 1000px;
+        }
+
+        .balance-card {
+            background: #111827;
+            border-radius: 16px;
+            padding: 32px;
+            color: white;
+            position: relative;
+            margin-bottom: 32px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .balance-label {
+            color: #94A3B8;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .balance-amount {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .payout-info {
+            font-size: 13px;
+            color: #94A3B8;
+        }
+
+        .payout-info span {
+            color: white;
+            font-weight: 600;
+        }
+
+        .withdraw-btn {
+            position: absolute;
+            right: 32px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .withdraw-btn:hover {
+            background: #2563eb;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .transactions-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .transaction-row {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .transaction-row:last-child {
+            border-bottom: none;
+        }
+
+        .t-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .t-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .t-icon-in {
+            background: #ECFDF5;
+            color: var(--success-green);
+        }
+
+        .t-icon-out {
+            background: #F1F5F9;
+            color: var(--text-muted);
+        }
+
+        .t-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .t-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .t-amount {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .amount-pos {
+            color: var(--success-green);
+        }
+
+        .amount-neg {
+            color: var(--text-muted);
+        }
+
+        .view-all-btn {
+            display: block;
+            text-align: center;
+            padding: 16px;
+            background: #F8FAFC;
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='images/host_logo.png') }}" alt="Host Panel Logo"
+                style="height: 40px; object-fit: contain;">
+        </div>
+
+        <div class="sidebar-label">MAIN</div>
+        <a href="{{ url_for('host_panel') }}" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            Overview
+        </a>
+        <a href="{{ url_for('host_listings') }}" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            My Listings
+        </a>
+        <a href="{{ url_for('host_reservations') }}" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Reservations
+        </a>
+        <a href="{{ url_for('host_todo') }}" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            My List
+        </a>
+
+        <div class="sidebar-label">FINANCE</div>
+        <a href="{{ url_for('host_earnings') }}" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="M7 15h0M2 9.5h20"></path>
+            </svg>
+            Earnings
+        </a>
+
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}" class="sign-up-link" style="color: #EF4444;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Log Out
+            </a>
+        </div>
+    </div>
+
+
+    <!-- Content Area -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Earnings</h1>
+            <div class="user-profile">
+                <div class="notification-bell">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <div class="notif-dot"></div>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">{{ user.name }}</div>
+                    <div class="user-role">Host</div>
+                </div>
+                <div class="avatar">{{ user.name[0] | upper if user.name else 'U' }}</div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="balance-card">
+                <div class="balance-label">Total Earnings</div>
+                <div class="balance-amount">₹{{ "{:,.2f}".format(earnings) }}</div>
+                <div class="payout-info">Next automatic payout on <span>{{ (user.created_at).strftime('%b 1, %Y') if
+                        user.created_at else 'Unknown' }}</span></div>
+                <button class="withdraw-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                        <path d="M2 10h20"></path>
+                    </svg>
+                    Withdraw Now
+                </button>
+            </div>
+
+            <h2 class="section-title">Transaction History</h2>
+            <div class="transactions-card">
+                {% for transaction in transactions %}
+                <div class="transaction-row">
+                    <div class="t-left">
+                        <div class="t-icon t-icon-in">↓</div>
+                        <div class="t-info">
+                            <h4>Payment for {{ transaction.spot.title }}</h4>
+                            <p>{{ transaction.created_at.strftime('%b %d, %Y • %I:%M %p') }}</p>
+                        </div>
+                    </div>
+                    <div class="t-amount amount-pos">+₹{{ "{:,.2f}".format(transaction.total_amount) }}</div>
+                </div>
+                {% else %}
+                <div class="transaction-row">
+                    <div class="t-info">
+                        <p style="color: var(--text-muted);">No transactions yet.</p>
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% if transactions %}
+                <a href="#" class="view-all-btn">View All Transactions</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

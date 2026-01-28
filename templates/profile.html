@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | ParkShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0e162b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --text-gray: #64748b;
+            --blue-tint: #eff6ff;
+            --blue-text: #1d4ed8;
+            --green-tint: #ecfdf5;
+            --green-text: #059669;
+            --red-tint: #fee2e2;
+            --red-text: #ef4444;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary-dark);
+        }
+
+        /* --- Standard Navbar CSS --- */
+        :root {
+            --nav-height: 70px;
+            --nav-bg: #FFFFFF;
+            --nav-border: #E5E7EB;
+            --nav-text: #111827;
+            --nav-primary: #2563EB;
+            --nav-danger-bg: #FEF2F2;
+            --nav-danger-text: #DC2626;
+        }
+
+        .navbar {
+            height: var(--nav-height);
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--nav-border);
+            display: flex;
+            align-items: center;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        /* Adjust body padding for fixed navbar */
+        body {
+            padding-top: var(--nav-height);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--nav-text);
+        }
+
+        .nav-right-side {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-right: 1px solid var(--nav-border);
+            padding-right: 2rem;
+            height: 32px;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--nav-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: #F3F4F6;
+        }
+
+        .nav-item.active {
+            background-color: #F3F4F6;
+            color: var(--nav-text);
+            font-weight: 600;
+        }
+
+        .user-profile-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--nav-text);
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background-color: #DBEAFE;
+            color: var(--nav-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .logout-btn {
+            background-color: var(--nav-danger-bg);
+            color: var(--nav-danger-text);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:hover {
+            background-color: #FEE2E2;
+        }
+
+        /* --- Main Content Layout --- */
+        .main-container {
+            max-width: 1140px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .page-header p {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin: 8px 0 0 0;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* --- Components --- */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 0 24px 24px 24px;
+        }
+
+        /* Sidebar Profile Info */
+        .profile-sidebar-card {
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        .avatar-large {
+            width: 80px;
+            height: 80px;
+            background: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 0 auto 15px;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 1px var(--border);
+        }
+
+        .profile-sidebar-card h3 {
+            margin: 10px 0 5px;
+            font-size: 18px;
+        }
+
+        .profile-sidebar-card p {
+            color: var(--text-gray);
+            font-size: 13px;
+            margin: 0 0 20px;
+        }
+
+        .btn-change-avatar {
+            display: block;
+            width: 100%;
+            background: var(--blue-tint);
+            color: var(--primary-dark);
+            text-decoration: none;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Status items */
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .badge-verified {
+            background: var(--green-tint);
+            color: var(--green-text);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Form Inputs */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 5px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fcfcfc;
+            color: var(--primary-dark);
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        /* Action buttons */
+        .btn-action {
+            background: var(--blue-tint);
+            color: var(--blue-text);
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* List Items (Vehicles/Payment) */
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .item-icon {
+            width: 44px;
+            height: 44px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--text-gray);
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-title {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .item-sub {
+            color: var(--text-gray);
+            font-size: 13px;
+        }
+
+        .badge-primary {
+            background: var(--green-tint);
+            color: var(--green-text);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: 60px;
+            padding: 60px;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.2fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+
+        @media (max-width: 900px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            header {
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="logo-link">
+                <span class="logo-text">ParkShare</span>
+            </a>
+            <div class="nav-right-side">
+                <div class="nav-links">
+                    <a href="{{ url_for('home') }}" class="nav-item">Home</a>
+                    <a href="{{ url_for('dashboard') }}" class="nav-item">Dashboard</a>
+                </div>
+                <div class="user-profile-section">
+                    <a href="{{ url_for('profile') }}"
+                        style="text-decoration:none; display:flex; align-items:center; gap:12px;">
+                        <span class="user-name">{{ current_user.name }}</span>
+                        <div class="avatar">{{ current_user.name[0] | upper }}</div>
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="page-header">
+            <h1>My Profile</h1>
+            <p>Manage your personal information and vehicle details.</p>
+        </div>
+
+        <div class="profile-grid">
+            <!-- Sidebar -->
+            <aside>
+                <div class="card profile-sidebar-card">
+                    <div class="avatar-large">{{ current_user.name[0] }}</div>
+                    <h3>{{ current_user.name }}</h3>
+                    <p>Member since {{ current_user.created_at.strftime('%Y') }}</p>
+                    <a href="#" class="btn-change-avatar">Change Avatar</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-header" style="padding-bottom: 5px;">VERIFICATION STATUS</div>
+                    <div class="card-body">
+                        <div class="status-row">
+                            <span>📧 Email</span>
+                            <span class="badge-verified">✓ Verified</span>
+                        </div>
+                        <div class="status-row">
+                            <span>📞 Phone</span>
+                            <span class="badge-verified">✓ Verified</span>
+                        </div>
+                        <div class="status-row">
+                            <span>🆔 Identity</span>
+                            <span class="badge-verified">✓ Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <section>
+                <!-- Personal Information -->
+                <div class="card">
+                    <div class="card-header">
+                        <span>Personal Information</span>
+                        <a href="#" style="color: var(--text-gray); font-size: 14px; text-decoration: none;">✎ Edit</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <input type="text" class="input-box" value="{{ current_user.name }}" readonly>
+                            </div>
+                            <div class="input-group">
+                                <label>Email</label>
+                                <input type="text" class="input-box" value="{{ current_user.email }}" readonly>
+                            </div>
+                            <div class="input-group">
+                                <label>Phone</label>
+                                <input type="text" class="input-box" value="+1 (555) 123-4567" readonly>
+                            </div>
+                            <div class="input-group">
+                                <label>Address</label>
+                                <input type="text" class="input-box" value="123 Innovation Dr, Tech City" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Vehicles -->
+                <div class="card">
+                    <div class="card-header">
+                        <span>My Vehicles</span>
+                        <a href="#" class="btn-action">+ Add Vehicle</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-item">
+                            <div class="item-icon">🚗</div>
+                            <div class="item-info">
+                                <div class="item-title">Tesla Model 3</div>
+                                <div class="item-sub">ABC-1234 • White • Sedan</div>
+                            </div>
+                            <span class="badge-primary">Primary</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="item-icon">🛻</div>
+                            <div class="item-info">
+                                <div class="item-title">Ford F-150</div>
+                                <div class="item-sub">XYZ-9876 • Black • Truck</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="card">
+                    <div class="card-header">
+                        <span>Payment Methods</span>
+                        <a href="#" class="btn-action">+ Add Card</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-item">
+                            <div class="item-icon">💳</div>
+                            <div class="item-info">
+                                <div class="item-title">Visa ending in 4242</div>
+                                <div class="item-sub">Expires 12/25</div>
+                            </div>
+                            <div style="color: #cbd5e1; cursor: pointer;">🗑</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-col">
+            <div class="logo">🅿️ ParkShare</div>
+            <p style="max-width: 260px; margin-top: 15px;">Smart parking solutions for modern cities. Find, reserve, and
+                park with ease.</p>
+        </div>
+        <div class="footer-col">
+            <h4>📍 Office Location</h4>
+            <p>123 Innovation Dr, Tech City</p>
+            <p>San Francisco, CA 94105</p>
+        </div>
+        <div class="footer-col">
+            <h4>✉️ Email Us</h4>
+            <p>support@parkshare.com</p>
+            <p>info@parkshare.com</p>
+        </div>
+        <div class="footer-col">
+            <h4>📞 Call Us</h4>
+            <p>+1 (555) 123-4567</p>
+            <p>Mon-Fri, 9am-6pm</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
